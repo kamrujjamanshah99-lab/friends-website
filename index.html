@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🐼 Panda Supreme Government 🐼</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at center, #111, #000);
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            font-size: 42px;
+            text-shadow: 0 0 25px lime;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 120px;
+            width: 100%;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            background: lime;
+            color: black;
+            transition: 0.3s;
+            box-shadow: 0 0 15px lime;
+        }
+
+        button:hover {
+            transform: scale(1.2);
+        }
+
+        .meter {
+            position: absolute;
+            bottom: 60px;
+            width: 80%;
+            left: 10%;
+            height: 20px;
+            background: #222;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            width: 10%;
+            background: lime;
+            transition: width 1s;
+        }
+
+        .shake {
+            animation: shake 0.2s infinite;
+        }
+
+        @keyframes shake {
+            0% { transform: translate(2px,2px); }
+            25% { transform: translate(-2px,-2px); }
+            50% { transform: translate(2px,-2px); }
+            75% { transform: translate(-2px,2px); }
+            100% { transform: translate(2px,2px); }
+        }
+
+        .bamboo {
+            position: absolute;
+            font-size: 30px;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+<h1>🐼 PANDA SUPREME GOVERNMENT 🐼</h1>
+
+<div class="controls">
+    <button onclick="throwBamboo()">🌿 Throw Bamboo</button>
+    <button onclick="bambooRain()">🌿 Bamboo Rain</button>
+    <button onclick="scanIQ()">🧠 Scan IQ</button>
+    <button onclick="increasePower()">⚡ Panda Power</button>
+</div>
+
+<div class="meter">
+    <div class="meter-fill" id="powerMeter"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const pandaHead = new THREE.Mesh(
+        new THREE.SphereGeometry(1, 32, 32),
+        new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    scene.add(pandaHead);
+
+    const eyeGeometry = new THREE.SphereGeometry(0.3, 32, 32);
+    const eyeMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+
+    const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+    const rightEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+
+    leftEye.position.set(-0.5, 0.3, 0.8);
+    rightEye.position.set(0.5, 0.3, 0.8);
+
+    scene.add(leftEye);
+    scene.add(rightEye);
+
+    camera.position.z = 4;
+
+    document.addEventListener("mousemove", (e)=>{
+        const x = (e.clientX / window.innerWidth - 0.5);
+        const y = (e.clientY / window.innerHeight - 0.5);
+        leftEye.position.x = -0.5 + x;
+        rightEye.position.x = 0.5 + x;
+        leftEye.position.y = 0.3 - y;
+        rightEye.position.y = 0.3 - y;
+    });
+
+    function animate() {
+        requestAnimationFrame(animate);
+        pandaHead.rotation.y += 0.01;
+        pandaHead.rotation.x += 0.005;
+        renderer.render(scene, camera);
+    }
+    animate();
+
+    function throwBamboo() {
+        const bamboo = document.createElement("div");
+        bamboo.classList.add("bamboo");
+        bamboo.innerHTML = "🌿";
+        bamboo.style.left = Math.random() * window.innerWidth + "px";
+        bamboo.style.top = "0px";
+        document.body.appendChild(bamboo);
+        setTimeout(()=> bamboo.remove(),3000);
+    }
+
+    function bambooRain() {
+        for(let i=0;i<20;i++){
+            setTimeout(throwBamboo, i*200);
+        }
+    }
+
+    function scanIQ() {
+        document.body.classList.add("shake");
+        setTimeout(()=>document.body.classList.remove("shake"),2000);
+        alert("🧠 SCANNING...\nIQ LEVEL: PANDA 🐼\nConclusion: Needs More Bamboo.");
+    }
+
+    let power = 10;
+    function increasePower() {
+        power += 20;
+        if(power > 100){
+            alert("⚠ PANDA OVERLOAD! YOU HAVE BECOME A FULL PANDA 🐼");
+            power = 10;
+        }
+        document.getElementById("powerMeter").style.width = power + "%";
+    }
+
+</script>
+
+</body>
+</html>
